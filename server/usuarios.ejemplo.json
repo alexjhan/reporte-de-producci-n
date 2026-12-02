@@ -1,0 +1,12 @@
+[
+  { "nombre": "Planificación", "usuario": "admin", "password": "admin2026", "area": "*", "rol": "admin" },
+  { "nombre": "Julio Llantoy", "usuario": "julio.llantoy", "password": "laser2026", "area": "Laser", "rol": "area" },
+  { "nombre": "Marco Lora", "usuario": "marco.lora", "password": "habilitado2026", "area": "Habilitado", "rol": "area" },
+  { "nombre": "Miguel Sanchez", "usuario": "miguel.sanchez", "password": "preensamble2026", "area": "Pre ensamble", "rol": "area" },
+  { "nombre": "Fredy Quinones", "usuario": "fredy.quinones", "password": "soldadura2026", "area": "Soldadura manual", "rol": "area" },
+  { "nombre": "Richard Perez", "usuario": "richard.perez", "password": "robot2026", "area": "Soldadura con robot", "rol": "area" },
+  { "nombre": "Abrahan Llamoja", "usuario": "abrahan.llamoja", "password": "mecanizado2026", "area": "Mecanizado", "rol": "area" },
+  { "nombre": "Elver Rodas", "usuario": "elver.rodas", "password": "pintura2026", "area": "Pintura", "rol": "area" },
+  { "nombre": "Manuel Dominguez", "usuario": "manuel.dominguez", "password": "fundicion2026", "area": "Fundición", "rol": "area" },
+  { "nombre": "Roberto Bernabe", "usuario": "roberto.bernabe", "password": "ensamble2026", "area": "Ensamble de máquinas", "rol": "area" }
+]

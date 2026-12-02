@@ -6,11 +6,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Registro from "./pages/Registro.tsx";
-import { initializeUsersDatabase } from "./lib/users.ts";
+import Login from "./pages/Login.tsx";
+import { ProveedorSesion, RutaProtegida } from "./lib/auth.tsx";
 
-initializeUsersDatabase();
-
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: true } } });
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -18,12 +17,15 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ProveedorSesion>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/registro" element={<Registro />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<RutaProtegida><Registro /></RutaProtegida>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </ProveedorSesion>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

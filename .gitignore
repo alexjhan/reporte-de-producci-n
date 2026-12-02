@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Servidor local: datos, usuarios y credenciales de Google (no subir)
+.env
+server/data/
+credenciales*.json
+*service-account*.json
