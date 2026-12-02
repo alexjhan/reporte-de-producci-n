@@ -1,51 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 215 25% 12%;
+    /* Paleta neutra inspirada en GitHub Primer / Notion */
+    --background: 0 0% 100%;
+    --foreground: 210 12% 16%;        /* #1f2328 */
 
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 12%;
+    --card-foreground: 210 12% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 12%;
+    --popover-foreground: 210 12% 16%;
 
-    --primary: 220 12% 10%;
+    --primary: 137 66% 30%;           /* verde botón principal #1f883d */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 20% 96%;
-    --secondary-foreground: 215 25% 12%;
+    --secondary: 210 29% 97%;         /* #f6f8fa */
+    --secondary-foreground: 210 12% 16%;
 
-    --muted: 210 16% 94%;
-    --muted-foreground: 215 12% 42%;
+    --muted: 210 29% 97%;
+    --muted-foreground: 211 10% 39%;  /* #59636e */
 
-    --accent: 220 12% 10%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 210 20% 94%;            /* hover gris #eff2f5 */
+    --accent-foreground: 210 12% 16%;
 
-    --destructive: 0 72% 51%;
+    --enlace: 212 92% 45%;            /* azul enlaces #0969da */
+
+    --destructive: 356 72% 47%;       /* #cf222e */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 17% 82%;
-    --input: 210 17% 82%;
-    --ring: 220 12% 10%;
+    --border: 210 18% 87%;            /* #d1d9e0 */
+    --input: 210 18% 87%;
+    --ring: 212 92% 45%;
 
     --radius: 6px;
 
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 215 25% 12%;
-    --sidebar-primary: 220 12% 10%;
+    --sidebar-background: 60 9% 98%; /* #fbfbfa (Notion) */
+    --sidebar-foreground: 40 4% 28%;
+    --sidebar-primary: 210 12% 16%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 20% 96%;
-    --sidebar-accent-foreground: 215 25% 12%;
-    --sidebar-border: 210 17% 82%;
-    --sidebar-ring: 220 12% 10%;
+    --sidebar-accent: 40 6% 92%;      /* hover Notion */
+    --sidebar-accent-foreground: 210 12% 16%;
+    --sidebar-border: 40 6% 91%;
+    --sidebar-ring: 212 92% 45%;
 
-    --accent-glow: 220 12% 10%;
+    --accent-glow: 212 92% 45%;
     --surface-elevated: 0 0% 100%;
   }
 }
@@ -55,14 +56,18 @@
     @apply border-border;
   }
 
+  :root {
+    --fuente: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--fuente);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.03em;
+    font-family: var(--fuente);
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 }
@@ -110,3 +115,9 @@
 }
 
 
+
+/* Barras de desplazamiento discretas (estilo Notion) */
+.scroll-fino::-webkit-scrollbar { width: 10px; height: 10px; }
+.scroll-fino::-webkit-scrollbar-thumb { background: hsl(40 6% 84%); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+.scroll-fino::-webkit-scrollbar-thumb:hover { background-color: hsl(40 4% 70%); }
+.scroll-fino::-webkit-scrollbar-track { background: transparent; }

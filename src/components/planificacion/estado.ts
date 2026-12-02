@@ -15,10 +15,44 @@ export const estadoDe = (e: Equipo, hoy = hoyIso()): EstadoEquipo => {
   return e.avance + 15 < esperado ? "en-riesgo" : "en-curso";
 };
 
-export const ESTILO_ESTADO: Record<EstadoEquipo, { etiqueta: string; barra: string; relleno: string; punto: string }> = {
-  completado: { etiqueta: "Completado", barra: "bg-emerald-100 border-emerald-300", relleno: "bg-emerald-500", punto: "bg-emerald-500" },
-  "en-curso": { etiqueta: "En curso", barra: "bg-sky-100 border-sky-300", relleno: "bg-sky-500", punto: "bg-sky-500" },
-  "en-riesgo": { etiqueta: "En riesgo", barra: "bg-amber-100 border-amber-300", relleno: "bg-amber-500", punto: "bg-amber-500" },
-  atrasado: { etiqueta: "Atrasado", barra: "bg-red-100 border-red-300", relleno: "bg-red-500", punto: "bg-red-500" },
-  pendiente: { etiqueta: "Por iniciar", barra: "bg-slate-100 border-slate-300", relleno: "bg-slate-400", punto: "bg-slate-400" },
+/** Colores al estilo de las etiquetas de Notion. */
+export const ESTILO_ESTADO: Record<
+  EstadoEquipo,
+  { etiqueta: string; barra: string; relleno: string; punto: string; tag: string }
+> = {
+  completado: {
+    etiqueta: "Completado",
+    barra: "bg-[#eef6ef] border-[#cfe5d1]",
+    relleno: "bg-[#b9dcbc]",
+    punto: "bg-[#448361]",
+    tag: "bg-[#dbeddb] text-[#1c3829]",
+  },
+  "en-curso": {
+    etiqueta: "En curso",
+    barra: "bg-[#eef5fa] border-[#cde2ee]",
+    relleno: "bg-[#b4d4e8]",
+    punto: "bg-[#337ea9]",
+    tag: "bg-[#d3e5ef] text-[#183347]",
+  },
+  "en-riesgo": {
+    etiqueta: "En riesgo",
+    barra: "bg-[#fcf3ea] border-[#f3dcc5]",
+    relleno: "bg-[#f3c9a2]",
+    punto: "bg-[#d9730d]",
+    tag: "bg-[#fadec9] text-[#49290e]",
+  },
+  atrasado: {
+    etiqueta: "Atrasado",
+    barra: "bg-[#fdf0ee] border-[#f6d4cf]",
+    relleno: "bg-[#f5bcb3]",
+    punto: "bg-[#d44c47]",
+    tag: "bg-[#ffe2dd] text-[#5d1715]",
+  },
+  pendiente: {
+    etiqueta: "Por iniciar",
+    barra: "bg-[#f4f4f2] border-[#e3e2e0]",
+    relleno: "bg-[#d9d8d5]",
+    punto: "bg-[#9b9a97]",
+    tag: "bg-[#e3e2e0] text-[#32302c]",
+  },
 };

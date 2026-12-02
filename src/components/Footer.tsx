@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border/30 py-8">
+    <footer className="border-t border-border bg-secondary py-6">
       <div className="container max-w-5xl">
         <motion.div
           initial={{ opacity: 0 }}
@@ -21,7 +21,7 @@ const Footer = () => {
 
           {/* Contacto */}
           <a
-            href="alex.geri@nova.pe"
+            href="mailto:alex.geri@nova.pe"
             className="text-[13px] text-muted-foreground hover:text-foreground transition-colors"
           >
            alex.geri@nova.pe

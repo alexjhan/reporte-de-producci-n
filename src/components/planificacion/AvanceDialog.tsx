@@ -58,7 +58,7 @@ const AvanceDialog = ({ equipo, onCerrar, guardando, onGuardar, onEditar }: Prop
               </DialogDescription>
             </DialogHeader>
 
-            <div className="grid grid-cols-3 gap-2 rounded-[6px] border border-border bg-secondary/40 p-3 text-xs">
+            <div className="grid grid-cols-3 gap-2 rounded-md border border-border bg-secondary p-3 text-xs">
               <div>
                 <p className="text-muted-foreground">Inicio</p>
                 <p className="font-medium">{fechaLarga(equipo.inicio)}</p>
@@ -69,9 +69,8 @@ const AvanceDialog = ({ equipo, onCerrar, guardando, onGuardar, onEditar }: Prop
               </div>
               <div>
                 <p className="text-muted-foreground">Estado</p>
-                <p className="flex items-center gap-1.5 font-medium">
-                  <span className={cn("h-2 w-2 rounded-full", estado.punto)} />
-                  {estado.etiqueta}
+                <p className="pt-0.5">
+                  <span className={cn("rounded-[4px] px-1.5 py-0.5 font-medium", estado.tag)}>{estado.etiqueta}</span>
                 </p>
               </div>
             </div>

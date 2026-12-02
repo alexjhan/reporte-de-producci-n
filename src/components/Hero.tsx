@@ -34,14 +34,8 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center pt-16 overflow-hidden">
+    <section className="relative flex flex-1 flex-col items-center justify-center overflow-hidden py-24">
 
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-[0.04]"
-        style={{
-          background: "radial-gradient(circle, hsl(220 12% 10%) 0%, transparent 70%)"
-        }}
-      />
 
       <div className="relative z-10 w-3/5 max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
 
@@ -52,7 +46,7 @@ const Hero = () => {
           className="mb-8 w-full text-center"
         >
           <h1
-            className="font-semibold leading-[1.1] text-foreground tracking-tight text-center"
+            className="font-bold leading-[1.15] tracking-[-0.03em] text-[#37352f] text-center"
             style={{ fontSize: "clamp(1.5rem, 4vw, 4.5rem)" }}
           >
             {displayText.split("\n").map((line, i, arr) => (
@@ -62,7 +56,7 @@ const Hero = () => {
               >
                 {line}
                 {i === arr.length - 1 && (
-                  <span className="cursor-blink text-primary">|</span>
+                  <span className="cursor-blink text-[#eb5757]">|</span>
                 )}
               </span>
             ))}
@@ -73,7 +67,7 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: done ? 1 : 0 }}
           transition={{ duration: 0.5 }}
-          className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed font-light text-center"
+          className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed text-center"
         >
           {subtitle}
         </motion.p>
@@ -86,7 +80,7 @@ const Hero = () => {
         >
           <Link
             to="/registro"
-            className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3 text-[14px] font-medium text-background hover:bg-foreground/90 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md border border-black/10 bg-primary px-6 py-2.5 text-[15px] font-semibold text-primary-foreground shadow-[0_1px_0_rgba(31,35,40,0.1)] hover:bg-[#1c8139] transition-colors"
           >
             Comenzar ahora
           </Link>

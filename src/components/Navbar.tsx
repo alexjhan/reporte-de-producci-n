@@ -1,71 +1,85 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { LogOut, UserRound } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ChevronDown, LogOut } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useSesion } from "@/lib/auth";
+import Avatar from "@/components/Avatar";
 import Logo from "@/components/Logo";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useSesion } from "@/lib/auth";
 
-const Navbar = () => {
-  const { usuario, salir } = useSesion();
+const Reloj = () => {
   const [ahora, setAhora] = useState(() => new Date());
-
   useEffect(() => {
-    const reloj = window.setInterval(() => setAhora(new Date()), 1000);
-    return () => window.clearInterval(reloj);
+    const id = window.setInterval(() => setAhora(new Date()), 1000);
+    return () => window.clearInterval(id);
   }, []);
+  const fecha = new Intl.DateTimeFormat("es-PE", { weekday: "short", day: "2-digit", month: "short" }).format(ahora);
+  const hora = new Intl.DateTimeFormat("es-PE", { hour: "2-digit", minute: "2-digit", hour12: false }).format(ahora);
+  return (
+    <time dateTime={ahora.toISOString()} className="hidden text-[13px] tabular-nums text-muted-foreground md:block">
+      {fecha.replace(".", "")} · {hora}
+    </time>
+  );
+};
 
-  const fecha = new Intl.DateTimeFormat("es-MX", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(ahora);
-
-  const hora = new Intl.DateTimeFormat("es-MX", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  }).format(ahora);
+/** Barra superior al estilo de GitHub: logo, ruta de navegación, reloj y menú de usuario. */
+const Navbar = ({ ruta }: { ruta?: ReactNode }) => {
+  const { usuario, salir } = useSesion();
 
   return (
-    <motion.nav
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.6, delay: 0.2 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-background/60 backdrop-blur-xl"
-    >
-      <div className="container relative flex h-16 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="Inicio">
-          <Logo size={30} />
-          <span className="text-[17px] font-medium text-foreground">Producción</span>
+    <header className="sticky top-0 z-50 border-b border-border bg-secondary">
+      <div className="flex h-14 items-center gap-3 px-4">
+        <Link to="/" className="flex shrink-0 items-center rounded-md p-1 hover:bg-accent" aria-label="Inicio">
+          <Logo size={22} />
         </Link>
-
-        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 text-sm tabular-nums text-muted-foreground md:flex">
-          <time dateTime={ahora.toISOString().slice(0, 10)}>{fecha}</time>
-          <span className="text-border">|</span>
-          <time dateTime={ahora.toISOString()}>{hora}</time>
-        </div>
-
-        <div className="flex items-center gap-2 text-sm text-foreground">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-muted-foreground">
-            <UserRound className="h-4 w-4" />
-          </span>
-          {usuario ? (
+        <nav className="flex min-w-0 items-center gap-1.5 text-sm" aria-label="Ruta">
+          <Link to="/registro" className="truncate rounded-md px-1.5 py-1 font-semibold hover:bg-accent">
+            Producción
+          </Link>
+          {ruta && (
             <>
-              <span className="hidden leading-tight sm:block">
-                <span className="block font-medium">{usuario.nombre}</span>
-                <span className="block text-xs text-muted-foreground">{usuario.rol === "admin" ? "Administrador" : usuario.area}</span>
-              </span>
-              <button type="button" onClick={salir} title="Cerrar sesión" className="ml-1 rounded-full p-2 text-muted-foreground hover:bg-secondary hover:text-foreground">
-                <LogOut className="h-4 w-4" />
-              </button>
+              <span className="text-muted-foreground">/</span>
+              <span className="truncate px-1.5 font-semibold">{ruta}</span>
             </>
+          )}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-3">
+          <Reloj />
+          {usuario ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-enlace">
+                <Avatar nombre={usuario.nombre} />
+                <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel className="font-normal">
+                  <span className="block text-sm font-semibold">{usuario.nombre}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {usuario.rol === "admin" ? "Administrador · todas las áreas" : `Responsable · ${usuario.area}`}
+                  </span>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={salir} className="cursor-pointer">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  Cerrar sesión
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
-            <Link to="/login" className="font-medium hover:underline">Ingresar</Link>
+            <Link to="/login" className="rounded-md border border-border bg-background px-3 py-1 text-sm font-medium hover:bg-accent">
+              Ingresar
+            </Link>
           )}
         </div>
       </div>
-    </motion.nav>
+    </header>
   );
 };
 

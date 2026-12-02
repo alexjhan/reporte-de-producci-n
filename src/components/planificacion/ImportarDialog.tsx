@@ -60,7 +60,7 @@ const ImportarDialog = ({ abierto, onCambiar, guardando, onImportar }: Props) =>
             const f = e.dataTransfer.files[0];
             if (f) leer(f);
           }}
-          className="flex flex-col items-center gap-3 rounded-[6px] border border-dashed border-border bg-secondary/30 p-6 text-center"
+          className="flex flex-col items-center gap-3 rounded-md border border-dashed border-border bg-secondary p-6 text-center"
         >
           <FileSpreadsheet className="h-8 w-8 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">{archivo || "Arrastre aquí su archivo .xlsx o selecciónelo"}</p>
@@ -84,9 +84,9 @@ const ImportarDialog = ({ abierto, onCambiar, guardando, onImportar }: Props) =>
         </div>
 
         {resultado && resultado.errores.length > 0 && (
-          <div className="max-h-32 overflow-auto rounded-[6px] border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          <div className="max-h-32 overflow-auto rounded-md border border-[#d4a72c66] bg-[#fff8c5] p-3 text-sm text-[#1f2328]">
             <p className="mb-1 flex items-center gap-2 font-medium">
-              <AlertTriangle className="h-4 w-4" /> {resultado.errores.length} fila(s) con errores no se importarán:
+              <AlertTriangle className="h-4 w-4 text-[#9a6700]" /> {resultado.errores.length} fila(s) con errores no se importarán:
             </p>
             {resultado.errores.map((e) => (
               <p key={e.fila}>{e.fila > 0 ? `Fila ${e.fila}: ` : ""}{e.mensaje}</p>
@@ -95,9 +95,9 @@ const ImportarDialog = ({ abierto, onCambiar, guardando, onImportar }: Props) =>
         )}
 
         {filas.length > 0 && (
-          <div className="max-h-64 overflow-auto rounded-[6px] border border-border">
+          <div className="scroll-fino max-h-64 overflow-auto rounded-md border border-border">
             <Table>
-              <TableHeader className="sticky top-0 bg-card">
+              <TableHeader className="sticky top-0 bg-secondary">
                 <TableRow>
                   <TableHead className="h-9 text-xs">Fila</TableHead>
                   <TableHead className="h-9 text-xs">Área</TableHead>
