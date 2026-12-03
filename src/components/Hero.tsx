@@ -46,7 +46,7 @@ const Hero = () => {
           className="mb-8 w-full text-center"
         >
           <h1
-            className="font-display font-semibold leading-[1.1] tracking-[-0.03em] text-foreground text-center"
+            className="font-display font-normal leading-[1.1] tracking-[-0.02em] text-foreground text-center"
             style={{ fontSize: "clamp(1.5rem, 4vw, 4.5rem)" }}
           >
             {displayText.split("\n").map((line, i, arr) => (

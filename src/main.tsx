@@ -1,4 +1,5 @@
-import "@fontsource-variable/mona-sans";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/source-serif-4";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";

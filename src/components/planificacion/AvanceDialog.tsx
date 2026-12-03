@@ -43,10 +43,10 @@ const AvanceDialog = ({ equipo, onCerrar, guardando, onGuardar, onEditar }: Prop
         {equipo && estado && (
           <>
             <DialogHeader>
-              <DialogTitle className="flex items-center justify-between gap-2 pr-8 text-xl font-semibold">
+              <DialogTitle className="flex items-center justify-between gap-2 pr-8 text-2xl font-normal">
                 {equipo.nombre}
                 {onEditar && (
-                  <Button variant="outline" size="sm" className="h-7 px-2.5 text-xs" onClick={onEditar}>
+                  <Button variant="outline" size="sm" className="h-7 px-2.5 font-sans text-xs" onClick={onEditar}>
                     Editar
                   </Button>
                 )}

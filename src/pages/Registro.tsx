@@ -117,7 +117,7 @@ const Registro = () => {
         {/* Navegación de áreas (estilo NavList de GitHub) */}
         {esAdmin && (
           <aside className="hidden lg:block">
-            <h2 className="px-2 pb-1 text-xs font-semibold text-muted-foreground">Áreas</h2>
+            <h2 className="px-2 pb-1 font-sans text-xs font-semibold text-muted-foreground">Áreas</h2>
             <nav className="grid gap-0.5" aria-label="Áreas de producción">
               {[TODAS, ...areas].map((area) => {
                 const activa = areaSeleccionada === area;
@@ -168,7 +168,7 @@ const Registro = () => {
 
           {/* Encabezado (Subhead de GitHub) */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-2">
-            <h1 className="text-2xl font-normal">{nombreVista}</h1>
+            <h1 className="text-[28px] font-normal leading-tight">{nombreVista}</h1>
             {esAdmin && (
               <div className="flex gap-2">
                 <Button size="sm" variant="outline" onClick={() => setImportando(true)}>

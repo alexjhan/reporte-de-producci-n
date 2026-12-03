@@ -14,9 +14,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        // Tipografía de GitHub: fuente del sistema para la interfaz, Mona Sans para titulares y monoespaciada para códigos
-        sans: ["-apple-system", "BlinkMacSystemFont", "\"Segoe UI\"", "\"Noto Sans\"", "Helvetica", "Arial", "sans-serif", "\"Apple Color Emoji\"", "\"Segoe UI Emoji\""],
-        display: ["\"Mona Sans Variable\"", "-apple-system", "BlinkMacSystemFont", "\"Segoe UI\"", "Helvetica", "Arial", "sans-serif"],
+        // Tipografía de Claude: sans para la interfaz y serif para títulos.
+        // Styrene B / Copernicus / Tiempos son de licencia comercial: se usan si están instaladas;
+        // si no, se usan Inter y Source Serif 4 (libres y muy similares).
+        sans: ["\"Styrene B\"", "\"Inter Variable\"", "-apple-system", "BlinkMacSystemFont", "\"Segoe UI\"", "Helvetica", "Arial", "sans-serif"],
+        display: ["Copernicus", "\"Tiempos Headline\"", "\"Source Serif 4 Variable\"", "Georgia", "serif"],
         mono: ["ui-monospace", "SFMono-Regular", "\"SF Mono\"", "Menlo", "Consolas", "\"Liberation Mono\"", "monospace"],
       },
       colors: {

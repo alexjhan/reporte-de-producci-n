@@ -38,7 +38,7 @@ const Login = () => {
       <GridBackground />
       <div className="relative z-10 flex w-full flex-col items-center">
       <Logo size={30} />
-      <h1 className="mt-6 text-2xl font-light tracking-[-0.01em]">Ingresar a Producción</h1>
+      <h1 className="mt-6 text-[28px] font-normal">Ingresar a Producción</h1>
 
       <div className="mt-4 w-full max-w-[340px]">
         {error && (
