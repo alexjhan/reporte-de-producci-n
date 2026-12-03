@@ -5,7 +5,7 @@ const Logo = ({ size = 24 }: { size?: number }) => (
     viewBox="0 0 180 100"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <rect width="180" height="100" rx="16" fill="#DC2626" />
+    <rect width="180" height="100" rx="16" fill="#1F2328" />
     <text
       x="90"
       y="65"

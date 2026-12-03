@@ -42,7 +42,7 @@ const Login = () => {
 
       <div className="mt-4 w-full max-w-[340px]">
         {error && (
-          <div className="mb-4 rounded-md border border-[#ff818266] bg-[#ffebe9] px-4 py-3 text-sm">
+          <div className="mb-4 rounded-md border border-foreground bg-background px-4 py-3 text-sm">
             {error}
           </div>
         )}

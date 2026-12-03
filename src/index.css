@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Paleta de GitHub (Primer, tema claro) */
+    /* Paleta de GitHub en blanco y negro (sin colores) */
     --background: 0 0% 100%;
     --foreground: 210 12% 16%;        /* #1f2328 */
 
@@ -14,7 +14,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 210 12% 16%;
 
-    --primary: 137 66% 30%;           /* verde botón principal #1f883d */
+    --primary: 210 12% 16%;           /* negro GitHub #1f2328 */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 29% 97%;         /* #f6f8fa */
@@ -26,27 +26,27 @@
     --accent: 210 20% 94%;            /* hover gris #eff2f5 */
     --accent-foreground: 210 12% 16%;
 
-    --enlace: 212 92% 45%;            /* azul enlaces #0969da */
+    --enlace: 210 12% 16%;            /* enlaces en negro (monocromo) */
 
-    --destructive: 356 72% 47%;       /* #cf222e */
+    --destructive: 210 12% 16%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 210 18% 87%;            /* #d1d9e0 */
     --input: 210 18% 87%;
-    --ring: 212 92% 45%;
+    --ring: 210 12% 16%;
 
     --radius: 6px;
 
     --sidebar-background: 210 29% 97%;
     --sidebar-foreground: 210 12% 16%;
-    --sidebar-primary: 212 92% 45%;
+    --sidebar-primary: 210 12% 16%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 210 20% 94%;
     --sidebar-accent-foreground: 210 12% 16%;
     --sidebar-border: 210 18% 87%;
-    --sidebar-ring: 212 92% 45%;
+    --sidebar-ring: 210 12% 16%;
 
-    --accent-glow: 212 92% 45%;
+    --accent-glow: 210 12% 16%;
     --surface-elevated: 0 0% 100%;
   }
 }

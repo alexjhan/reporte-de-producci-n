@@ -15,44 +15,47 @@ export const estadoDe = (e: Equipo, hoy = hoyIso()): EstadoEquipo => {
   return e.avance + 15 < esperado ? "en-riesgo" : "en-curso";
 };
 
-/** Colores de estado de GitHub (Primer): etiquetas, barras y puntos. */
+/**
+ * Estados en blanco y negro (sin colores): se distinguen por tono de gris,
+ * tipo de borde (continuo, discontinuo, grueso) y relleno.
+ */
 export const ESTILO_ESTADO: Record<
   EstadoEquipo,
   { etiqueta: string; barra: string; relleno: string; punto: string; tag: string }
 > = {
   completado: {
     etiqueta: "Completado",
-    barra: "bg-[#dafbe1] border-[#1a7f37]/40",
-    relleno: "bg-[#4ac26b]",
-    punto: "bg-[#1a7f37]",
-    tag: "border-[#1a7f37]/40 bg-[#dafbe1] text-[#1a7f37]",
+    barra: "bg-white border-[#1f2328]",
+    relleno: "bg-[#afb8c1]",
+    punto: "bg-[#1f2328]",
+    tag: "border-[#1f2328] bg-[#1f2328] text-white",
   },
   "en-curso": {
     etiqueta: "En curso",
-    barra: "bg-[#ddf4ff] border-[#0969da]/40",
-    relleno: "bg-[#54aeff]",
-    punto: "bg-[#0969da]",
-    tag: "border-[#0969da]/40 bg-[#ddf4ff] text-[#0969da]",
+    barra: "bg-white border-[#818b98]",
+    relleno: "bg-[#d1d9e0]",
+    punto: "bg-[#818b98]",
+    tag: "border-[#d1d9e0] bg-white text-[#1f2328]",
   },
   "en-riesgo": {
     etiqueta: "En riesgo",
-    barra: "bg-[#fff8c5] border-[#9a6700]/40",
-    relleno: "bg-[#d4a72c]",
-    punto: "bg-[#9a6700]",
-    tag: "border-[#9a6700]/40 bg-[#fff8c5] text-[#9a6700]",
+    barra: "bg-white border-dashed border-[#1f2328]",
+    relleno: "bg-[#d1d9e0]",
+    punto: "border border-[#1f2328] bg-white",
+    tag: "border-dashed border-[#1f2328] bg-white text-[#1f2328]",
   },
   atrasado: {
     etiqueta: "Atrasado",
-    barra: "bg-[#ffebe9] border-[#d1242f]/40",
-    relleno: "bg-[#ff8182]",
-    punto: "bg-[#d1242f]",
-    tag: "border-[#d1242f]/40 bg-[#ffebe9] text-[#d1242f]",
+    barra: "bg-white border-2 border-[#1f2328]",
+    relleno: "bg-[#d1d9e0]",
+    punto: "border-2 border-[#1f2328] bg-white",
+    tag: "border-[#1f2328] bg-white font-semibold text-[#1f2328]",
   },
   pendiente: {
     etiqueta: "Por iniciar",
     barra: "bg-[#f6f8fa] border-[#d1d9e0]",
-    relleno: "bg-[#d1d9e0]",
-    punto: "bg-[#818b98]",
+    relleno: "bg-[#eaeef2]",
+    punto: "bg-[#d1d9e0]",
     tag: "border-[#d1d9e0] bg-[#f6f8fa] text-[#59636e]",
   },
 };

@@ -92,7 +92,7 @@ const Gantt = ({ equipos, zoom, agruparPorArea, onSeleccionar }: Props) => {
                   m.finde && "text-[#818b98]",
                 )}
               >
-                <span className={cn("rounded-full px-1.5 py-0.5 leading-none", m.hoy && "bg-enlace font-semibold text-white")}>{m.etiqueta}</span>
+                <span className={cn("rounded-full px-1.5 py-0.5 leading-none", m.hoy && "bg-foreground font-semibold text-white")}>{m.etiqueta}</span>
               </div>
             ))}
           </div>
@@ -107,7 +107,7 @@ const Gantt = ({ equipos, zoom, agruparPorArea, onSeleccionar }: Props) => {
                 const dow = new Date((desde + i) * 86400000).getUTCDay();
                 return dow === 0 || dow === 6 ? <div key={i} className="absolute inset-y-0 bg-secondary" style={{ left: i * w, width: w }} /> : null;
               })}
-            <div className="absolute inset-y-0 z-20 w-px bg-enlace" style={{ left: (hoy - desde) * w + w / 2 }} />
+            <div className="absolute inset-y-0 z-20 w-px bg-foreground" style={{ left: (hoy - desde) * w + w / 2 }} />
           </div>
 
           {grupos.map((g) => (

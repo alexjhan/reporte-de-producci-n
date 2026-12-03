@@ -54,7 +54,7 @@ const Navbar = ({ ruta }: { ruta?: ReactNode }) => {
           <Reloj />
           {usuario ? (
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-enlace">
+              <DropdownMenuTrigger className="flex items-center gap-1 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-foreground">
                 <Avatar nombre={usuario.nombre} />
                 <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
               </DropdownMenuTrigger>

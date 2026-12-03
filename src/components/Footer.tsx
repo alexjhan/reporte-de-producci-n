@@ -13,7 +13,7 @@ const Footer = () => {
         >
           {/* Logo */}
           <div className="flex items-center gap-2.5">
-            <div className="w-6 h-6 rounded bg-red-600 flex items-center justify-center flex-shrink-0">
+            <div className="w-6 h-6 rounded bg-foreground flex items-center justify-center flex-shrink-0">
              <span className="text-white text-sm font-bold leading-none">N</span>
 </div>
             <span className="text-[14px] font-medium text-foreground">Nova Producción</span>

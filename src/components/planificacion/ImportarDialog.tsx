@@ -80,7 +80,7 @@ const ImportarDialog = ({ abierto, onCambiar, guardando, onImportar }: Props) =>
         </div>
 
         {resultado && resultado.errores.length > 0 && (
-          <div className="max-h-32 overflow-auto rounded-md border border-[#d4a72c66] bg-[#fff8c5] p-3 text-sm text-[#1f2328]">
+          <div className="max-h-32 overflow-auto rounded-md border border-foreground bg-background p-3 text-sm">
             <p className="mb-1 font-semibold">
               {resultado.errores.length} fila(s) con errores no se importarán:
             </p>

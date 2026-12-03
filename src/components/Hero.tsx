@@ -80,7 +80,7 @@ const Hero = () => {
         >
           <Link
             to="/registro"
-            className="inline-flex items-center gap-2 rounded-md border border-black/10 bg-primary px-6 py-2.5 text-[15px] font-semibold text-primary-foreground shadow-[0_1px_0_rgba(31,35,40,0.1)] hover:bg-[#1c8139] transition-colors"
+            className="inline-flex items-center gap-2 rounded-md border border-black/10 bg-primary px-6 py-2.5 text-[15px] font-semibold text-primary-foreground shadow-[0_1px_0_rgba(31,35,40,0.1)] hover:bg-[#32383f] transition-colors"
           >
             Comenzar ahora
           </Link>

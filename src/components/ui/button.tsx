@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         // Estilo de botones de GitHub (Primer)
         default:
-          "border border-black/10 bg-primary text-primary-foreground shadow-[0_1px_0_rgba(31,35,40,0.1)] hover:bg-[#1c8139]",
+          "border border-black/10 bg-primary text-primary-foreground shadow-[0_1px_0_rgba(31,35,40,0.1)] hover:bg-[#32383f]",
         destructive: "border border-black/10 bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
           "border border-border bg-secondary text-foreground shadow-[0_1px_0_rgba(31,35,40,0.04)] hover:bg-[#eff2f5] hover:border-[#d1d9e0]",

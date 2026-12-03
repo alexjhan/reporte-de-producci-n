@@ -141,7 +141,7 @@ const Registro = () => {
             </nav>
             <p className="mt-4 border-t border-border px-2 pt-3 text-xs text-muted-foreground">
               {estado.data?.modo === "sheets" ? (
-                <a href={estado.data.hojaUrl!} target="_blank" rel="noreferrer" className="text-enlace hover:underline">
+                <a href={estado.data.hojaUrl!} target="_blank" rel="noreferrer" className="underline underline-offset-2">
                   Abrir hoja de Google Sheets
                 </a>
               ) : (
@@ -259,15 +259,15 @@ const Registro = () => {
                       return (
                         <TableRow key={e.id} className="cursor-pointer border-border hover:bg-secondary" onClick={() => setAvanceDe(e)}>
                           {areaSeleccionada === TODAS && <TableCell className="py-2 text-muted-foreground">{e.area}</TableCell>}
-                          <TableCell className="py-2 font-semibold hover:text-enlace">{e.nombre}</TableCell>
+                          <TableCell className="py-2 font-semibold hover:underline">{e.nombre}</TableCell>
                           <TableCell className="py-2 font-mono text-xs text-muted-foreground">{e.serie}</TableCell>
                           <TableCell className="py-2 text-center tabular-nums">{e.cantidad}</TableCell>
                           <TableCell className="py-2 text-center">{fechaLarga(e.inicio)}</TableCell>
                           <TableCell className="py-2 text-center">{fechaLarga(e.entrega)}</TableCell>
                           <TableCell className="py-2">
                             <div className="flex items-center gap-2">
-                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#818b9833]">
-                                <div className={cn("h-full", est.punto)} style={{ width: `${e.avance}%` }} />
+                              <div className="h-2 w-24 overflow-hidden rounded-full bg-[#818b9833]">
+                                <div className="h-full bg-foreground" style={{ width: `${e.avance}%` }} />
                               </div>
                               <span className="w-10 text-right text-xs font-semibold tabular-nums">{e.avance}%</span>
                             </div>
@@ -335,7 +335,7 @@ const Pestana = ({ activa, onClick, children }: { activa: boolean; onClick: () =
     type="button"
     onClick={onClick}
     aria-current={activa ? "page" : undefined}
-    className={cn("-mb-px border-b-2 px-2 pb-2 pt-1 text-sm", activa ? "border-[#fd8c73] font-semibold" : "border-transparent hover:border-border")}
+    className={cn("-mb-px border-b-2 px-2 pb-2 pt-1 text-sm", activa ? "border-foreground font-semibold" : "border-transparent hover:border-border")}
   >
     <span className="block rounded-md px-1 py-0.5 hover:bg-[#818b981a]">{children}</span>
   </button>
