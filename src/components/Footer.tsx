@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border bg-secondary py-6">
+    <footer className="relative z-10 border-t border-border bg-secondary py-6">
       <div className="container max-w-5xl">
         <motion.div
           initial={{ opacity: 0 }}

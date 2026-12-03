@@ -45,12 +45,12 @@ const EquipoDialog = ({ abierto, onCambiar, areas, areaInicial, equipo, guardand
           <DialogDescription>{equipo ? `${equipo.id}` : "Agregue un equipo al plan de producción de un área."}</DialogDescription>
         </DialogHeader>
         <form onSubmit={enviar} className="grid gap-4">
-          <label className="grid gap-1.5 text-sm font-medium">
+          <label className="grid gap-1.5 text-sm font-semibold">
             Área
             <select
               value={datos.area}
               onChange={(e) => set("area", e.target.value)}
-              className="h-10 rounded-md border border-input bg-background px-3 text-sm"
+              className="h-9 rounded-md border border-input bg-secondary px-3 text-sm font-normal"
               required
             >
               {areas.map((a) => (
@@ -58,26 +58,26 @@ const EquipoDialog = ({ abierto, onCambiar, areas, areaInicial, equipo, guardand
               ))}
             </select>
           </label>
-          <label className="grid gap-1.5 text-sm font-medium">
+          <label className="grid gap-1.5 text-sm font-semibold">
             Nombre del equipo
             <Input value={datos.nombre} onChange={(e) => set("nombre", e.target.value)} required autoFocus />
           </label>
           <div className="grid grid-cols-2 gap-3">
-            <label className="grid gap-1.5 text-sm font-medium">
+            <label className="grid gap-1.5 text-sm font-semibold">
               Serie
               <Input value={datos.serie} onChange={(e) => set("serie", e.target.value)} />
             </label>
-            <label className="grid gap-1.5 text-sm font-medium">
+            <label className="grid gap-1.5 text-sm font-semibold">
               Cantidad
               <Input type="number" min={1} step={1} value={datos.cantidad} onChange={(e) => set("cantidad", Number(e.target.value))} required />
             </label>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <label className="grid gap-1.5 text-sm font-medium">
+            <label className="grid gap-1.5 text-sm font-semibold">
               Fecha de inicio
               <Input type="date" value={datos.inicio} onChange={(e) => set("inicio", e.target.value)} required />
             </label>
-            <label className="grid gap-1.5 text-sm font-medium">
+            <label className="grid gap-1.5 text-sm font-semibold">
               Fecha de entrega
               <Input type="date" value={datos.entrega} min={datos.inicio} onChange={(e) => set("entrega", e.target.value)} required />
             </label>

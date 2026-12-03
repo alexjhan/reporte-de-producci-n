@@ -15,44 +15,44 @@ export const estadoDe = (e: Equipo, hoy = hoyIso()): EstadoEquipo => {
   return e.avance + 15 < esperado ? "en-riesgo" : "en-curso";
 };
 
-/** Colores al estilo de las etiquetas de Notion. */
+/** Colores de estado de GitHub (Primer): etiquetas, barras y puntos. */
 export const ESTILO_ESTADO: Record<
   EstadoEquipo,
   { etiqueta: string; barra: string; relleno: string; punto: string; tag: string }
 > = {
   completado: {
     etiqueta: "Completado",
-    barra: "bg-[#eef6ef] border-[#cfe5d1]",
-    relleno: "bg-[#b9dcbc]",
-    punto: "bg-[#448361]",
-    tag: "bg-[#dbeddb] text-[#1c3829]",
+    barra: "bg-[#dafbe1] border-[#1a7f37]/40",
+    relleno: "bg-[#4ac26b]",
+    punto: "bg-[#1a7f37]",
+    tag: "border-[#1a7f37]/40 bg-[#dafbe1] text-[#1a7f37]",
   },
   "en-curso": {
     etiqueta: "En curso",
-    barra: "bg-[#eef5fa] border-[#cde2ee]",
-    relleno: "bg-[#b4d4e8]",
-    punto: "bg-[#337ea9]",
-    tag: "bg-[#d3e5ef] text-[#183347]",
+    barra: "bg-[#ddf4ff] border-[#0969da]/40",
+    relleno: "bg-[#54aeff]",
+    punto: "bg-[#0969da]",
+    tag: "border-[#0969da]/40 bg-[#ddf4ff] text-[#0969da]",
   },
   "en-riesgo": {
     etiqueta: "En riesgo",
-    barra: "bg-[#fcf3ea] border-[#f3dcc5]",
-    relleno: "bg-[#f3c9a2]",
-    punto: "bg-[#d9730d]",
-    tag: "bg-[#fadec9] text-[#49290e]",
+    barra: "bg-[#fff8c5] border-[#9a6700]/40",
+    relleno: "bg-[#d4a72c]",
+    punto: "bg-[#9a6700]",
+    tag: "border-[#9a6700]/40 bg-[#fff8c5] text-[#9a6700]",
   },
   atrasado: {
     etiqueta: "Atrasado",
-    barra: "bg-[#fdf0ee] border-[#f6d4cf]",
-    relleno: "bg-[#f5bcb3]",
-    punto: "bg-[#d44c47]",
-    tag: "bg-[#ffe2dd] text-[#5d1715]",
+    barra: "bg-[#ffebe9] border-[#d1242f]/40",
+    relleno: "bg-[#ff8182]",
+    punto: "bg-[#d1242f]",
+    tag: "border-[#d1242f]/40 bg-[#ffebe9] text-[#d1242f]",
   },
   pendiente: {
     etiqueta: "Por iniciar",
-    barra: "bg-[#f4f4f2] border-[#e3e2e0]",
-    relleno: "bg-[#d9d8d5]",
-    punto: "bg-[#9b9a97]",
-    tag: "bg-[#e3e2e0] text-[#32302c]",
+    barra: "bg-[#f6f8fa] border-[#d1d9e0]",
+    relleno: "bg-[#d1d9e0]",
+    punto: "bg-[#818b98]",
+    tag: "border-[#d1d9e0] bg-[#f6f8fa] text-[#59636e]",
   },
 };

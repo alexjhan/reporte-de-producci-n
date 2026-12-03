@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Paleta neutra inspirada en GitHub Primer / Notion */
+    /* Paleta de GitHub (Primer, tema claro) */
     --background: 0 0% 100%;
     --foreground: 210 12% 16%;        /* #1f2328 */
 
@@ -37,13 +37,13 @@
 
     --radius: 6px;
 
-    --sidebar-background: 60 9% 98%; /* #fbfbfa (Notion) */
-    --sidebar-foreground: 40 4% 28%;
-    --sidebar-primary: 210 12% 16%;
+    --sidebar-background: 210 29% 97%;
+    --sidebar-foreground: 210 12% 16%;
+    --sidebar-primary: 212 92% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 40 6% 92%;      /* hover Notion */
+    --sidebar-accent: 210 20% 94%;
     --sidebar-accent-foreground: 210 12% 16%;
-    --sidebar-border: 40 6% 91%;
+    --sidebar-border: 210 18% 87%;
     --sidebar-ring: 212 92% 45%;
 
     --accent-glow: 212 92% 45%;
@@ -62,6 +62,8 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    font-size: 14px;
+    line-height: 1.5;
     font-family: var(--fuente);
   }
 
@@ -116,8 +118,8 @@
 
 
 
-/* Barras de desplazamiento discretas (estilo Notion) */
+/* Barras de desplazamiento discretas */
 .scroll-fino::-webkit-scrollbar { width: 10px; height: 10px; }
-.scroll-fino::-webkit-scrollbar-thumb { background: hsl(40 6% 84%); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
-.scroll-fino::-webkit-scrollbar-thumb:hover { background-color: hsl(40 4% 70%); }
+.scroll-fino::-webkit-scrollbar-thumb { background: hsl(210 18% 80%); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+.scroll-fino::-webkit-scrollbar-thumb:hover { background-color: hsl(211 10% 60%); }
 .scroll-fino::-webkit-scrollbar-track { background: transparent; }

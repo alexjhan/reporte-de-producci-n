@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { AlertCircle } from "lucide-react";
+import GridBackground from "@/components/GridBackground";
 import Logo from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,14 +34,15 @@ const Login = () => {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center bg-background px-4 pt-14">
+    <main className="relative flex min-h-screen flex-col items-center px-4 pt-14">
+      <GridBackground />
+      <div className="relative z-10 flex w-full flex-col items-center">
       <Logo size={30} />
       <h1 className="mt-6 text-2xl font-light tracking-[-0.01em]">Ingresar a Producción</h1>
 
       <div className="mt-4 w-full max-w-[340px]">
         {error && (
-          <div className="mb-4 flex items-start gap-2 rounded-md border border-[#ff818266] bg-[#ffebe9] px-4 py-3 text-sm">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#d1242f]" />
+          <div className="mb-4 rounded-md border border-[#ff818266] bg-[#ffebe9] px-4 py-3 text-sm">
             {error}
           </div>
         )}
@@ -58,9 +59,7 @@ const Login = () => {
             {enviando ? "Ingresando…" : "Ingresar"}
           </Button>
         </form>
-        <p className="mt-4 rounded-md border border-border px-4 py-3 text-center text-sm text-muted-foreground">
-          ¿No tiene usuario? Pídalo al área de planificación.
-        </p>
+      </div>
       </div>
     </main>
   );

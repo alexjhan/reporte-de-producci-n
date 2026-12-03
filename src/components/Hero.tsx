@@ -34,7 +34,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative flex flex-1 flex-col items-center justify-center overflow-hidden py-24">
+    <section className="relative z-10 flex flex-1 flex-col items-center justify-center overflow-hidden py-24">
 
 
       <div className="relative z-10 w-3/5 max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
@@ -46,7 +46,7 @@ const Hero = () => {
           className="mb-8 w-full text-center"
         >
           <h1
-            className="font-bold leading-[1.15] tracking-[-0.03em] text-[#37352f] text-center"
+            className="font-display font-semibold leading-[1.1] tracking-[-0.03em] text-foreground text-center"
             style={{ fontSize: "clamp(1.5rem, 4vw, 4.5rem)" }}
           >
             {displayText.split("\n").map((line, i, arr) => (
@@ -56,7 +56,7 @@ const Hero = () => {
               >
                 {line}
                 {i === arr.length - 1 && (
-                  <span className="cursor-blink text-[#eb5757]">|</span>
+                  <span className="cursor-blink text-foreground">|</span>
                 )}
               </span>
             ))}

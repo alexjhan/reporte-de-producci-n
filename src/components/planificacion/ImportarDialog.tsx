@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, Download, FileSpreadsheet, Upload } from "lucide-react";
 import type { EquipoNuevo, ResultadoImportacion } from "@shared/types";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -62,15 +61,12 @@ const ImportarDialog = ({ abierto, onCambiar, guardando, onImportar }: Props) =>
           }}
           className="flex flex-col items-center gap-3 rounded-md border border-dashed border-border bg-secondary p-6 text-center"
         >
-          <FileSpreadsheet className="h-8 w-8 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">{archivo || "Arrastre aquí su archivo .xlsx o selecciónelo"}</p>
           <div className="flex gap-2">
-            <Button type="button" onClick={() => entrada.current?.click()} disabled={leyendo}>
-              <Upload className="h-4 w-4" />
+            <Button type="button" variant="outline" onClick={() => entrada.current?.click()} disabled={leyendo}>
               {leyendo ? "Leyendo…" : "Seleccionar archivo"}
             </Button>
             <Button type="button" variant="outline" onClick={() => api.descargarPlantilla().catch((e) => toast.error(e.message))}>
-              <Download className="h-4 w-4" />
               Descargar plantilla
             </Button>
           </div>
@@ -85,8 +81,8 @@ const ImportarDialog = ({ abierto, onCambiar, guardando, onImportar }: Props) =>
 
         {resultado && resultado.errores.length > 0 && (
           <div className="max-h-32 overflow-auto rounded-md border border-[#d4a72c66] bg-[#fff8c5] p-3 text-sm text-[#1f2328]">
-            <p className="mb-1 flex items-center gap-2 font-medium">
-              <AlertTriangle className="h-4 w-4 text-[#9a6700]" /> {resultado.errores.length} fila(s) con errores no se importarán:
+            <p className="mb-1 font-semibold">
+              {resultado.errores.length} fila(s) con errores no se importarán:
             </p>
             {resultado.errores.map((e) => (
               <p key={e.fila}>{e.fila > 0 ? `Fila ${e.fila}: ` : ""}{e.mensaje}</p>

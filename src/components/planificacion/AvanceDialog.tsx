@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Pencil } from "lucide-react";
 import type { Equipo } from "@shared/types";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
 import { fechaHora, fechaLarga } from "@/lib/fechas";
@@ -45,11 +43,11 @@ const AvanceDialog = ({ equipo, onCerrar, guardando, onGuardar, onEditar }: Prop
         {equipo && estado && (
           <>
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 pr-6">
+              <DialogTitle className="flex items-center justify-between gap-2 pr-8 text-xl font-semibold">
                 {equipo.nombre}
                 {onEditar && (
-                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onEditar} title="Editar planificación">
-                    <Pencil className="h-3.5 w-3.5" />
+                  <Button variant="outline" size="sm" className="h-7 px-2.5 text-xs" onClick={onEditar}>
+                    Editar
                   </Button>
                 )}
               </DialogTitle>
@@ -70,7 +68,7 @@ const AvanceDialog = ({ equipo, onCerrar, guardando, onGuardar, onEditar }: Prop
               <div>
                 <p className="text-muted-foreground">Estado</p>
                 <p className="pt-0.5">
-                  <span className={cn("rounded-[4px] px-1.5 py-0.5 font-medium", estado.tag)}>{estado.etiqueta}</span>
+                  <span className={cn("rounded-full border px-2 font-medium leading-[20px]", estado.tag)}>{estado.etiqueta}</span>
                 </p>
               </div>
             </div>
@@ -82,26 +80,20 @@ const AvanceDialog = ({ equipo, onCerrar, guardando, onGuardar, onEditar }: Prop
                 onGuardar(avance, observacion);
               }}
             >
-              <div className="grid gap-2">
-                <div className="flex items-center justify-between text-sm font-medium">
-                  <span>Avance a la fecha</span>
-                  <span className="flex items-center gap-1">
-                    <Input
-                      type="number"
-                      min={0}
-                      max={100}
-                      step={1}
-                      value={avance}
-                      onChange={(e) => setAvance(Math.min(100, Math.max(0, Number(e.target.value))))}
-                      className="h-8 w-20 text-right tabular-nums"
-                      required
-                    />
-                    %
-                  </span>
-                </div>
-                <Slider value={[avance]} min={0} max={100} step={5} onValueChange={([v]) => setAvance(v)} />
-              </div>
-              <label className="grid gap-1.5 text-sm font-medium">
+              <label className="grid gap-1.5 text-sm font-semibold">
+                Avance a la fecha (%)
+                <Input
+                  type="number"
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={avance}
+                  onChange={(e) => setAvance(Math.min(100, Math.max(0, Number(e.target.value))))}
+                  className="w-32 tabular-nums"
+                  required
+                />
+              </label>
+              <label className="grid gap-1.5 text-sm font-semibold">
                 Observación (opcional)
                 <Textarea value={observacion} onChange={(e) => setObservacion(e.target.value)} rows={2} maxLength={500} placeholder="Ej.: falta material, se completó corte…" />
               </label>
@@ -116,7 +108,7 @@ const AvanceDialog = ({ equipo, onCerrar, guardando, onGuardar, onEditar }: Prop
             </form>
 
             <div className="border-t border-border pt-3">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">Historial</p>
+              <p className="mb-2 text-sm font-semibold">Historial</p>
               <div className="max-h-40 overflow-auto text-sm">
                 {historial.isLoading && <p className="text-muted-foreground">Cargando…</p>}
                 {historial.data?.length === 0 && <p className="text-muted-foreground">Aún no hay registros de avance.</p>}
