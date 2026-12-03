@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import type { Equipo, EquipoNuevo } from "@shared/types";
 import GridBackground from "@/components/GridBackground";
 import Navbar from "@/components/Navbar";
-import AvanceDialog from "@/components/planificacion/AvanceDialog";
+import AvanceArea, { type CambioAvance } from "@/components/planificacion/AvanceArea";
 import EquipoDialog from "@/components/planificacion/EquipoDialog";
 import Gantt, { type Zoom } from "@/components/planificacion/Gantt";
 import ImportarDialog from "@/components/planificacion/ImportarDialog";
@@ -35,7 +35,6 @@ const Registro = () => {
   const [vista, setVista] = useState<"gantt" | "tabla">("gantt");
   const [zoom, setZoom] = useState<Zoom>("dia");
 
-  const [avanceDe, setAvanceDe] = useState<Equipo | null>(null);
   const [editando, setEditando] = useState<{ equipo: Equipo | null } | null>(null);
   const [importando, setImportando] = useState(false);
 
@@ -70,7 +69,6 @@ const Registro = () => {
     onSuccess: (_r, v) => {
       toast.success(v.id ? "Planificación actualizada" : "Equipo agregado al plan");
       setEditando(null);
-      setAvanceDe(null);
       refrescar();
     },
     onError: alError,
@@ -96,14 +94,26 @@ const Registro = () => {
     onError: alError,
   });
 
-  const registrarAvance = useMutation({
-    mutationFn: ({ id, avance, obs }: { id: string; avance: number; obs: string }) => api.registrarAvance(id, avance, obs),
-    onSuccess: () => {
-      toast.success("Avance registrado");
-      setAvanceDe(null);
-      refrescar();
+  // Responsable de área: guarda todos los avances escritos de una vez
+  const registrarAvances = useMutation({
+    mutationFn: async (cambios: CambioAvance[]) => {
+      for (const c of cambios) await api.registrarAvance(c.id, c.avance, c.observacion);
+      return cambios.length;
+    },
+    onSuccess: (n) => toast.success(n === 1 ? "Avance guardado" : `${n} avances guardados`),
+    onError: alError,
+    onSettled: refrescar,
+  });
+
+  // Administrador: mover o estirar una barra del Gantt cambia sus fechas
+  const cambiarFechas = useMutation({
+    mutationFn: ({ e, inicio, entrega }: { e: Equipo; inicio: string; entrega: string }) =>
+      api.actualizarEquipo(e.id, { area: e.area, nombre: e.nombre, serie: e.serie, cantidad: e.cantidad, inicio, entrega }),
+    onMutate: ({ e, inicio, entrega }) => {
+      qc.setQueryData<Equipo[]>(["equipos"], (lista) => lista?.map((x) => (x.id === e.id ? { ...x, inicio, entrega } : x)));
     },
     onError: alError,
+    onSettled: refrescar,
   });
 
   const nombreVista = areaSeleccionada === TODAS ? "Plan general" : areaSeleccionada;
@@ -189,6 +199,23 @@ const Registro = () => {
             ))}
           </div>
 
+          {!esAdmin ? (
+            <div className="mt-4">
+              {equiposQ.isError ? (
+                <div className="flex h-60 flex-col items-center justify-center gap-3 rounded-md border border-border bg-background text-sm text-muted-foreground">
+                  <p>{(equiposQ.error as Error).message}</p>
+                  <Button size="sm" variant="outline" onClick={refrescar}>
+                    Reintentar
+                  </Button>
+                </div>
+              ) : equiposQ.isLoading ? (
+                <div className="flex h-60 items-center justify-center rounded-md border border-border bg-background text-sm text-muted-foreground">Cargando…</div>
+              ) : (
+                <AvanceArea equipos={filtrados} guardando={registrarAvances.isPending} onGuardar={(c) => registrarAvances.mutateAsync(c).then(() => undefined)} />
+              )}
+            </div>
+          ) : (
+            <>
           {/* Pestañas (UnderlineNav de GitHub) */}
           <nav className="mt-4 flex gap-2 border-b border-border" aria-label="Vistas">
             <Pestana activa={vista === "gantt"} onClick={() => setVista("gantt")}>
@@ -234,7 +261,13 @@ const Registro = () => {
           ) : equiposQ.isLoading ? (
             <div className="flex h-60 items-center justify-center rounded-md border border-border bg-background text-sm text-muted-foreground">Cargando…</div>
           ) : vista === "gantt" ? (
-            <Gantt equipos={filtrados} zoom={zoom} agruparPorArea={areaSeleccionada === TODAS} onSeleccionar={setAvanceDe} />
+            <Gantt
+              equipos={filtrados}
+              zoom={zoom}
+              agruparPorArea={areaSeleccionada === TODAS}
+              onSeleccionar={(e) => setEditando({ equipo: e })}
+              onCambiarFechas={(e, inicio, entrega) => cambiarFechas.mutate({ e, inicio, entrega })}
+            />
           ) : (
             <div className="scroll-fino max-h-[70vh] overflow-auto rounded-md border border-border bg-background">
               <Table className="min-w-[1100px] whitespace-nowrap">
@@ -257,7 +290,7 @@ const Registro = () => {
                     .map((e) => {
                       const est = ESTILO_ESTADO[estadoDe(e)];
                       return (
-                        <TableRow key={e.id} className="cursor-pointer border-border hover:bg-secondary" onClick={() => setAvanceDe(e)}>
+                        <TableRow key={e.id} className="cursor-pointer border-border hover:bg-secondary" onClick={() => setEditando({ equipo: e })}>
                           {areaSeleccionada === TODAS && <TableCell className="py-2 text-muted-foreground">{e.area}</TableCell>}
                           <TableCell className="py-2 font-semibold hover:underline">{e.nombre}</TableCell>
                           <TableCell className="py-2 font-mono text-xs text-muted-foreground">{e.serie}</TableCell>
@@ -292,23 +325,10 @@ const Registro = () => {
               </Table>
             </div>
           )}
+            </>
+          )}
         </main>
       </div>
-
-      <AvanceDialog
-        equipo={avanceDe}
-        onCerrar={() => setAvanceDe(null)}
-        guardando={registrarAvance.isPending}
-        onGuardar={(avance, obs) => avanceDe && registrarAvance.mutate({ id: avanceDe.id, avance, obs })}
-        onEditar={
-          esAdmin
-            ? () => {
-                setEditando({ equipo: avanceDe });
-                setAvanceDe(null);
-              }
-            : undefined
-        }
-      />
 
       {esAdmin && (
         <>

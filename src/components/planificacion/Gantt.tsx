@@ -1,6 +1,6 @@
-import { Fragment, useEffect, useMemo, useRef } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type PointerEvent as EventoPuntero } from "react";
 import type { Equipo } from "@shared/types";
-import { aDia, diaLocal, fechaCorta, fechaLarga, hoyIso } from "@/lib/fechas";
+import { aDia, deDia, diaLocal, fechaCorta, fechaLarga, hoyIso } from "@/lib/fechas";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { ESTILO_ESTADO, estadoDe } from "./estado";
@@ -18,13 +18,75 @@ type Props = {
   zoom: Zoom;
   agruparPorArea: boolean;
   onSeleccionar: (e: Equipo) => void;
+  /** Si se indica, las barras se pueden arrastrar (mover) y estirar desde sus bordes. */
+  onCambiarFechas?: (e: Equipo, inicio: string, entrega: string) => void;
 };
 
-const Gantt = ({ equipos, zoom, agruparPorArea, onSeleccionar }: Props) => {
+type Arrastre = { id: string; modo: "mover" | "inicio" | "fin"; x0: number; delta: number; movido: boolean };
+
+const Gantt = ({ equipos, zoom, agruparPorArea, onSeleccionar, onCambiarFechas }: Props) => {
   const contenedor = useRef<HTMLDivElement>(null);
+  const [arrastre, setArrastre] = useState<Arrastre | null>(null);
+  const huboArrastre = useRef(false);
+  const editable = Boolean(onCambiarFechas);
   const ANCHO_LATERAL = useIsMobile() ? 150 : 280;
   const w = ANCHO_DIA[zoom];
   const hoy = aDia(hoyIso());
+
+  /** Fechas (en días) de un equipo, aplicando el arrastre en curso si corresponde. */
+  const fechasDe = (e: Equipo) => {
+    let ini = aDia(e.inicio);
+    let fin = aDia(e.entrega);
+    if (arrastre?.id === e.id) {
+      const d = arrastre.delta;
+      if (arrastre.modo === "mover") {
+        ini += d;
+        fin += d;
+      } else if (arrastre.modo === "inicio") ini = Math.min(ini + d, fin);
+      else fin = Math.max(fin + d, ini);
+    }
+    return { ini, fin };
+  };
+
+  const empezarArrastre = (ev: EventoPuntero, e: Equipo, modo: Arrastre["modo"]) => {
+    if (!editable || ev.button !== 0) return;
+    ev.stopPropagation();
+    huboArrastre.current = false;
+    setArrastre({ id: e.id, modo, x0: ev.clientX, delta: 0, movido: false });
+  };
+
+  useEffect(() => {
+    if (!arrastre) return;
+    const mover = (ev: PointerEvent) => {
+      const dx = ev.clientX - arrastre.x0;
+      setArrastre((a) => (a ? { ...a, delta: Math.round(dx / w), movido: a.movido || Math.abs(dx) > 4 } : a));
+    };
+    const soltar = (ev: PointerEvent) => {
+      const dx = ev.clientX - arrastre.x0;
+      const delta = Math.round(dx / w);
+      setArrastre(null);
+      if (Math.abs(dx) <= 4) return; // fue un clic, no un arrastre
+      huboArrastre.current = true;
+      const e = equipos.find((x) => x.id === arrastre.id);
+      if (!e || delta === 0) return;
+      let ini = aDia(e.inicio);
+      let fin = aDia(e.entrega);
+      if (arrastre.modo === "mover") {
+        ini += delta;
+        fin += delta;
+      } else if (arrastre.modo === "inicio") ini = Math.min(ini + delta, fin);
+      else fin = Math.max(fin + delta, ini);
+      onCambiarFechas?.(e, deDia(ini), deDia(fin));
+    };
+    window.addEventListener("pointermove", mover);
+    window.addEventListener("pointerup", soltar, { once: true });
+    return () => {
+      window.removeEventListener("pointermove", mover);
+      window.removeEventListener("pointerup", soltar);
+    };
+    // Sólo se registra al iniciar un arrastre nuevo
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [arrastre?.id, arrastre?.modo, arrastre?.x0]);
 
   const { desde, dias, primerInicio } = useMemo(() => {
     const inicios = equipos.map((e) => aDia(e.inicio));
@@ -123,8 +185,10 @@ const Gantt = ({ equipos, zoom, agruparPorArea, onSeleccionar }: Props) => {
               {g.equipos.map((e) => {
                 const estado = estadoDe(e);
                 const estilo = ESTILO_ESTADO[estado];
-                const x = (aDia(e.inicio) - desde) * w;
-                const ancho = (aDia(e.entrega) - aDia(e.inicio) + 1) * w;
+                const { ini, fin } = fechasDe(e);
+                const x = (ini - desde) * w;
+                const ancho = (fin - ini + 1) * w;
+                const arrastrando = arrastre?.id === e.id && arrastre.movido;
                 const fechaAv = e.fechaAvance ? fechaCorta(diaLocal(e.fechaAvance)) : "sin registro";
                 return (
                   <div key={e.id} className={cn("group relative flex border-b", LINEA)} style={{ height: ALTO_FILA }}>
@@ -149,15 +213,31 @@ const Gantt = ({ equipos, zoom, agruparPorArea, onSeleccionar }: Props) => {
                     <div className="relative" style={{ width: anchoTotal }}>
                       <button
                         type="button"
-                        onClick={() => onSeleccionar(e)}
+                        onPointerDown={(ev) => empezarArrastre(ev, e, "mover")}
+                        onClick={() => {
+                          if (huboArrastre.current) huboArrastre.current = false;
+                          else onSeleccionar(e);
+                        }}
                         title={`${e.nombre} · ${e.serie} · ${e.cantidad} und\n${fechaLarga(e.inicio)} → ${fechaLarga(e.entrega)}\nAvance ${e.avance}% (${fechaAv})${e.actualizadoPor ? ` por ${e.actualizadoPor}` : ""}`}
-                        className="peer absolute z-10 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-enlace"
+                        className={cn(
+                          "absolute z-10 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground",
+                          editable && "cursor-grab touch-none select-none",
+                          arrastrando && "z-30 cursor-grabbing",
+                        )}
                         style={{ left: x, width: ancho, top: 4, height: ALTO_FILA - 8 }}
                       >
                         {/* Avance y fecha, en la esquina superior derecha de la barra */}
                         <span className="absolute right-0.5 top-0 whitespace-nowrap text-[11px] leading-4 tabular-nums">
-                          <b className="font-semibold text-foreground">{e.avance}%</b>
-                          <span className="text-muted-foreground"> · {fechaAv}</span>
+                          {arrastrando ? (
+                            <b className="font-semibold text-foreground">
+                              {fechaCorta(deDia(ini))} → {fechaCorta(deDia(fin))}
+                            </b>
+                          ) : (
+                            <>
+                              <b className="font-semibold text-foreground">{e.avance}%</b>
+                              <span className="text-muted-foreground"> · {fechaAv}</span>
+                            </>
+                          )}
                         </span>
                         <span
                           className={cn(
@@ -169,6 +249,12 @@ const Gantt = ({ equipos, zoom, agruparPorArea, onSeleccionar }: Props) => {
                           <span className="relative truncate px-2.5 text-xs font-medium text-foreground">
                             {e.nombre} <span className="font-normal text-muted-foreground">· {e.serie} · ×{e.cantidad}</span>
                           </span>
+                          {editable && (
+                            <>
+                              <span onPointerDown={(ev) => empezarArrastre(ev, e, "inicio")} className="absolute inset-y-0 left-0 w-2 cursor-ew-resize hover:bg-foreground/20" />
+                              <span onPointerDown={(ev) => empezarArrastre(ev, e, "fin")} className="absolute inset-y-0 right-0 w-2 cursor-ew-resize hover:bg-foreground/20" />
+                            </>
+                          )}
                         </span>
                       </button>
                     </div>
