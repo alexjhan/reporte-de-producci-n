@@ -6,7 +6,7 @@ import { diaLocal, fechaCorta, fechaLarga } from "@/lib/fechas";
 import { cn } from "@/lib/utils";
 import { ESTILO_ESTADO, estadoDe } from "./estado";
 
-export type CambioAvance = { id: string; avance: number; observacion: string };
+export type CambioAvance = { id: string; avance: number };
 
 type Props = {
   equipos: Equipo[];
@@ -14,7 +14,7 @@ type Props = {
   onGuardar: (cambios: CambioAvance[]) => Promise<void>;
 };
 
-type Borrador = Record<string, { avance: string; observacion: string }>;
+type Borrador = Record<string, string>; // id del equipo -> avance escrito
 
 /**
  * Vista del responsable de área: lista de sus equipos con el estado a la vista
@@ -31,32 +31,24 @@ const AvanceArea = ({ equipos, guardando, onGuardar }: Props) => {
   const cambios = useMemo(() => {
     const lista: CambioAvance[] = [];
     for (const e of equipos) {
-      const b = borrador[e.id];
-      if (!b || b.avance.trim() === "") continue;
-      const n = Number(b.avance);
-      if (
-        Number.isFinite(n) &&
-        n >= 0 &&
-        n <= 100 &&
-        (n !== e.avance || b.observacion.trim())
-      ) {
-        lista.push({ id: e.id, avance: n, observacion: b.observacion.trim() });
+      const v = borrador[e.id];
+      if (!v || v.trim() === "") continue;
+      const n = Number(v);
+      if (Number.isFinite(n) && n >= 0 && n <= 100 && n !== e.avance) {
+        lista.push({ id: e.id, avance: n });
       }
     }
     return lista;
   }, [borrador, equipos]);
 
-  const invalidos = Object.values(borrador).some((b) => {
-    if (b.avance.trim() === "") return false;
-    const n = Number(b.avance);
+  const invalidos = Object.values(borrador).some((v) => {
+    if (v.trim() === "") return false;
+    const n = Number(v);
     return !Number.isFinite(n) || n < 0 || n > 100;
   });
 
-  const set = (id: string, campo: "avance" | "observacion", valor: string) =>
-    setBorrador((d) => ({
-      ...d,
-      [id]: { avance: "", observacion: "", ...d[id], [campo]: valor },
-    }));
+  const set = (id: string, valor: string) =>
+    setBorrador((d) => ({ ...d, [id]: valor }));
 
   const guardar = async () => {
     try {
@@ -70,25 +62,23 @@ const AvanceArea = ({ equipos, guardando, onGuardar }: Props) => {
   return (
     <div>
       <div className="overflow-hidden rounded-md border border-border bg-background">
-        <div className="hidden grid-cols-[minmax(0,1fr)_120px_110px_150px_minmax(0,220px)] gap-4 border-b border-border bg-secondary px-4 py-2 text-xs font-semibold md:grid">
+        <div className="hidden grid-cols-[minmax(0,1fr)_140px_140px_150px] gap-4 border-b border-border bg-secondary px-4 py-2 text-xs font-semibold md:grid">
           <span>Equipo</span>
           <span>Entrega</span>
           <span>Avance actual</span>
           <span>Nuevo avance</span>
-          <span>Observación</span>
         </div>
 
         {ordenados.map((e) => {
           const est = ESTILO_ESTADO[estadoDe(e)];
-          const b = borrador[e.id];
-          const valor = b?.avance ?? "";
+          const valor = borrador[e.id] ?? "";
           const n = Number(valor);
           const malo =
             valor.trim() !== "" && (!Number.isFinite(n) || n < 0 || n > 100);
           return (
             <div
               key={e.id}
-              className="grid gap-3 border-b border-border px-4 py-3 last:border-b-0 md:grid-cols-[minmax(0,1fr)_120px_110px_150px_minmax(0,220px)] md:items-center md:gap-4"
+              className="grid gap-3 border-b border-border px-4 py-3 last:border-b-0 md:grid-cols-[minmax(0,1fr)_140px_140px_150px] md:items-center md:gap-4"
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
@@ -140,35 +130,23 @@ const AvanceArea = ({ equipos, guardando, onGuardar }: Props) => {
                 </div>
               </div>
 
-              {/* En celular, el avance y la observación van en una sola fila */}
-              <div className="flex gap-2 md:contents">
-                <label className="flex shrink-0 items-center gap-1.5 text-sm">
-                  <Input
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    max={100}
-                    value={valor}
-                    onChange={(ev) => set(e.id, "avance", ev.target.value)}
-                    placeholder={String(e.avance)}
-                    aria-label={`Nuevo avance de ${e.nombre}`}
-                    className={cn(
-                      "h-8 w-20 tabular-nums md:w-24",
-                      malo && "border-foreground border-2",
-                    )}
-                  />
-                  %
-                </label>
-
+              <label className="flex items-center gap-1.5 text-sm">
                 <Input
-                  value={b?.observacion ?? ""}
-                  onChange={(ev) => set(e.id, "observacion", ev.target.value)}
-                  placeholder="Observación (opcional)"
-                  maxLength={500}
-                  aria-label={`Observación de ${e.nombre}`}
-                  className="h-8 min-w-0 flex-1"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={100}
+                  value={valor}
+                  onChange={(ev) => set(e.id, ev.target.value)}
+                  placeholder={String(e.avance)}
+                  aria-label={`Nuevo avance de ${e.nombre}`}
+                  className={cn(
+                    "h-8 w-20 tabular-nums md:w-24",
+                    malo && "border-foreground border-2",
+                  )}
                 />
-              </div>
+                %
+              </label>
             </div>
           );
         })}
@@ -189,16 +167,6 @@ const AvanceArea = ({ equipos, guardando, onGuardar }: Props) => {
                 ? `${cambios.length} equipo(s) por guardar`
                 : "Escriba el avance de hoy"}
           </span>
-          {cambios.length > 0 && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setBorrador({})}
-              disabled={guardando}
-            >
-              Descartar
-            </Button>
-          )}
           <Button
             size="sm"
             onClick={guardar}

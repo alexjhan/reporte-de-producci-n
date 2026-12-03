@@ -97,7 +97,7 @@ const Registro = () => {
   // Responsable de área: guarda todos los avances escritos de una vez
   const registrarAvances = useMutation({
     mutationFn: async (cambios: CambioAvance[]) => {
-      for (const c of cambios) await api.registrarAvance(c.id, c.avance, c.observacion);
+      for (const c of cambios) await api.registrarAvance(c.id, c.avance, "");
       return cambios.length;
     },
     onSuccess: (n) => toast.success(n === 1 ? "Avance guardado" : `${n} avances guardados`),
